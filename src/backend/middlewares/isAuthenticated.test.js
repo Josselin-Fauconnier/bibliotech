@@ -89,4 +89,18 @@ describe('isAuthenticated', () => {
     expect(status).toHaveBeenCalledWith(401);
     expect(mockNext).not.toHaveBeenCalled();
   });
+
+  it('laisse remonter une panne de BDD sans répondre 401', async () => {
+    const req = { headers: { cookie: 'token=abc123' } };
+    const { res, status } = buildRes();
+    const dbError = new Error('ECONNREFUSED');
+
+    vi.mocked(jwt.verify).mockReturnValue({ userId: 1, role: 'user' });
+    vi.mocked(userModel.findUserById).mockRejectedValue(dbError);
+
+    await expect(isAuthenticated(req, res, mockNext)).rejects.toThrow(dbError);
+
+    expect(status).not.toHaveBeenCalled();
+    expect(mockNext).not.toHaveBeenCalled();
+  });
 });

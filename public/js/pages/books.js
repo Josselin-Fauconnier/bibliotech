@@ -94,8 +94,11 @@ async function loadBooks(query, page = 1) {
         loadBooks(currentQuery, newPage);
       },
     });
-  } catch {
-    setStatus('Il y a eu une erreur ', true);
+  } catch (error) {
+    const message = error instanceof TypeError
+      ? 'Impossible de contacter le serveur'
+      : error.message;
+    setStatus(message, true);
   }
 }
 

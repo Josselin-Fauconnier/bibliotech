@@ -1,8 +1,9 @@
 const BASE_URL = 'https://openlibrary.org';
 
 export async function searchBooks(q, page) {
-  const response = await fetch(`${BASE_URL}/search.json?q=${q}&limit=20&page=${page}`);
-  return response.json();
+  const params = new URLSearchParams({ q, limit: 20, page });
+  const response = await fetch(`${BASE_URL}/search.json?${params}`);
+  return { ok: response.ok, status: response.status, data: response.ok ? await response.json() : null };
 }
 
 export async function getWork(id) {

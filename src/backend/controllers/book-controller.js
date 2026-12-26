@@ -1,11 +1,20 @@
 import { searchBooks, getWork, getTrending, getAuthor } from '../models/book-model.js';
 
 export async function search(req, res) {
-  const q = req.query.q;
+  const { q } = req.query;
   const page = Number(req.query.page) || 1;
 
+  if (typeof q !== 'string' || q.trim().length < 3) {
+    res.status(400).json({ message: 'Il faut  au moins 3 caractères' });
+    return;
+  }
+
   try {
-    const data = await searchBooks(q, page);
+    const { ok, status, data } = await searchBooks(q.trim(), page);
+    if (!ok) {
+      res.status(status).json({ message: "Il faut essayez une recherche plus précise." });
+      return;
+    }
     res.json(data);
   } catch (error) {
     console.error('Erreur lors de la recherche de livres :', error);

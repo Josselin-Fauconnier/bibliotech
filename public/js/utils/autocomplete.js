@@ -1,6 +1,6 @@
 import { searchBooks } from '../api/backend.js';
 
-export function initAutocomplete({ form, field, input, list, onSelect, minLength = 1, delay = 300, maxResults = 5 }) {
+export function initAutocomplete({ form, field, input, list, onSelect, minLength = 3, delay = 300, maxResults = 5 }) {
   let debounceTimer = null;
   let requestId = 0;
 

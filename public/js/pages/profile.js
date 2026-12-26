@@ -109,7 +109,8 @@ passwordForm.addEventListener('submit', async (e) => {
   });
 
   const data = await res.json();
-  passwordMsg.textContent = data.message;
+  const firstError = Object.values(data.errors ?? {})[0];
+  passwordMsg.textContent = firstError?.[0] ?? data.message ?? 'Une erreur est survenue';
   passwordMsg.style.color = res.ok ? 'var(--color-text-muted)' : 'var(--color-error)';
 
   if (res.ok) {

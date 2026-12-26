@@ -1,4 +1,6 @@
 import bcrypt from 'bcrypt';
+import { z } from 'zod';
+import { ChangePasswordSchema } from '../../shared/schemas/user-schema.js';
 import { getUserById, findUserById, updatePassword, deleteUser, getRecentCommentsByUser } from '../models/user-model.js';
 
 const LIMIT = 5;
@@ -25,12 +27,13 @@ export async function getProfile(req, res) {
 }
 
 export async function changePassword(req, res) {
-  const { currentPassword, newPassword } = req.body;
-
-  if (!currentPassword || !newPassword) {
-    res.status(400).json({ message: 'Les deux mots de passe sont requis' });
+  const parsed = ChangePasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ errors: z.flattenError(parsed.error).fieldErrors });
     return;
   }
+
+  const { currentPassword, newPassword } = parsed.data;
 
   const user = await findUserById(req.user.userId);
   if (!user) {

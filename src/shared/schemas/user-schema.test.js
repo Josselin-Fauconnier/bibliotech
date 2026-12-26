@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { RegisterSchema, LoginSchema } from './user-schema.js';
+import { RegisterSchema, LoginSchema, ChangePasswordSchema } from './user-schema.js';
 
 describe('RegisterSchema', () => {
 
@@ -115,6 +115,34 @@ describe('LoginSchema', () => {
   it('rejette si sans email', () => {
     const result = LoginSchema.safeParse({
       password: 'Secure123!+aq',
+    });
+    expect(result.success).toBe(false);
+  });
+
+});
+
+describe('ChangePasswordSchema', () => {
+
+  it('accepte un nouveau mot de passe valide, même si l\'actuel est faible', () => {
+    const result = ChangePasswordSchema.safeParse({
+      currentPassword: 'a',
+      newPassword: 'Secure123!+aq',
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it('rejette un nouveau mot de passe trop faible', () => {
+    const result = ChangePasswordSchema.safeParse({
+      currentPassword: 'Secure123!+aq',
+      newPassword: 'a',
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it('rejette un mot de passe actuel vide', () => {
+    const result = ChangePasswordSchema.safeParse({
+      currentPassword: '',
+      newPassword: 'Secure123!+aq',
     });
     expect(result.success).toBe(false);
   });

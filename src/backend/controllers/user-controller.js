@@ -43,7 +43,7 @@ export async function changePassword(req, res) {
 
   const valid = await bcrypt.compare(currentPassword, user.password);
   if (!valid) {
-    res.status(401).json({ message: "ce n'est pas votre mot de passe actuel "});
+    res.status(403).json({ message: "ce n'est pas votre mot de passe actuel "});
     return;
   }
 

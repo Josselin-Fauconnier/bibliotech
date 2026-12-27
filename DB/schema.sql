@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Hôte : localhost
--- Généré le : sam. 26 déc. 2026 à 10:27
+-- Généré le : dim. 27 déc. 2026 à 16:15
 -- Version du serveur : 8.4.3
 -- Version de PHP : 8.3.30
 
@@ -70,7 +70,7 @@ CREATE TABLE `login_attempts` (
 CREATE TABLE `reading_lists` (
   `id` int NOT NULL,
   `user_id` int NOT NULL,
-  `name` varchar(50) NOT NULL,
+  `name` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci NOT NULL,
   `description` text,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

@@ -25,9 +25,9 @@ describe('CreateListSchema', () => {
     expect(result.success).toBe(false);
   });
 
-  it('rejette un nom trop long (> 100 caractères)', () => {
+  it('rejette un nom trop long (> 20 caractères)', () => {
     const result = CreateListSchema.safeParse({
-      name: 'a'.repeat(101),
+      name: 'a'.repeat(21),
     });
     expect(result.success).toBe(false);
   });

@@ -2,7 +2,7 @@ import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { RegisterSchema, LoginSchema } from '../../shared/schemas/user-schema.js';
-import { findUserByEmail, createUser, logUserEvent, countRecentFailedAttemps, logFailedAttempt } from '../models/user-model.js';
+import { findUserByEmail, findUserByUsername, createUser, logUserEvent, countRecentFailedAttemps, logFailedAttempt } from '../models/user-model.js';
 
 export async function register(req, res) {
   const parsed = RegisterSchema.safeParse(req.body);
@@ -15,7 +15,13 @@ export async function register(req, res) {
 
   const existing = await findUserByEmail(email);
   if (existing) {
-    res.status(409).json({ message: "l'email est déja utlisé" });
+    res.status(409).json({ message: "Cette adresse e-mail n'est pas disponible" });
+    return;
+  }
+
+  const existingUsername = await findUserByUsername(username);
+  if (existingUsername) {
+    res.status(409).json({ message: "Ce pseudo n'est pas disponible" });
     return;
   }
 

@@ -7,8 +7,15 @@ const PasswordSchema = z.string()
   .regex(/[0-9]/, 'Un chiffre est requis')
   .regex(/[^A-Za-z0-9]/, 'Un caractère spécial est requis');
 
+// Préfixe des comptes supprimés. MySQL ignore les accents : « supprimé_5 » = « supprime_5 ».
+function isReservedUsername(name) {
+  const withoutAccents = name.normalize('NFKD').replace(/\p{M}/gu, '');
+  return /^supprime_/i.test(withoutAccents);
+}
+
 export const RegisterSchema = z.object({
-  username: z.string().min(2, '2 caractères minimum').max(20, '20 caractères maximum'),
+  username: z.string().min(2, '2 caractères minimum').max(20, '20 caractères maximum')
+    .refine((name) => !isReservedUsername(name), "Ce pseudo n'est pas disponible"),
   email: z.email('Adresse e-mail invalide'),
   password: PasswordSchema,
 });

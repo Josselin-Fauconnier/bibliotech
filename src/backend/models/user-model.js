@@ -8,6 +8,14 @@ export async function findUserByEmail(email) {
   return rows[0] ?? null;
 }
 
+export async function findUserByUsername(username) {
+  const [rows] = await db.execute(
+    'SELECT id FROM users WHERE username = ?',
+    [username]
+  );
+  return rows[0] ?? null;
+}
+
 export async function createUser(username, email, hashedPassword) {
   const [result] = await db.execute(
     'INSERT INTO users (username, email, password, role) VALUES (?, ?, ?, ?)',
@@ -77,7 +85,7 @@ export async function deleteUser(userId) {
     `UPDATE users SET
       deleted_at = NOW(),
       email = CONCAT('deleted_', id, '@deleted.local'),
-      username = CONCAT('utilisateur_supprime_', id),
+      username = CONCAT('supprime_', id),
       password = 'DELETED'
      WHERE id = ? AND deleted_at IS NULL`,
     [userId]

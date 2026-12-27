@@ -107,6 +107,10 @@ document.getElementById('ban-confirm').addEventListener('click', async () => {
     loadUsers();
     loadBannedTemp();
     loadBannedPerm();
+  } else {
+    const data = await res.json();
+    const firstError = Object.values(data.errors ?? {})[0];
+    alert(firstError?.[0] ?? data.message ?? 'Erreur lors du bannissement.');
   }
 });
 

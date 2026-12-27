@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CreateListSchema } from '../../shared/schemas/list-schema.js';
+import { BookIdSchema } from '../../shared/schemas/comment-schema.js';
 import { getListsByUser, createList, deleteList, getBooksInList, addBooksToList, removeBookFromList, countBooksInList, isBookInList } from '../models/list-model.js';
 
 const maxBooks = 10;
@@ -46,12 +47,13 @@ export async function getBooks(req, res) {
 
 export async function addBook(req, res) {
   const listId = Number(req.params.id);
-  const { bookId } = req.body;
-
-  if (!bookId) {
-    res.status(400).json({ message: 'Les données sont invalides' });
+  const parsed = BookIdSchema.safeParse(req.body?.bookId);
+  if (!parsed.success) {
+    res.status(400).json({ message: "L'identifiant du livre est invalide" });
     return;
   }
+
+  const bookId = parsed.data;
 
   const alreadyInList = await isBookInList(listId, bookId);
   if (alreadyInList) {

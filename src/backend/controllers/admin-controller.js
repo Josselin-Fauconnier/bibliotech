@@ -1,3 +1,5 @@
+import { z } from 'zod';
+import { BanSchema } from '../../shared/schemas/admin-schema.js';
 import { getAllUsers, getAllComments, getBannedUsers, banUser, unbanUser } from '../models/admin-model.js';
 import { deleteCommentAdmin } from '../models/comment-model.js';
 
@@ -69,7 +71,13 @@ export async function banUserHandler(req, res) {
     return;
   }
 
-  const { reason, duration_days } = req.body;
+  const parsed = BanSchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ errors: z.flattenError(parsed.error).fieldErrors });
+    return;
+  }
+
+  const { reason, duration_days } = parsed.data;
   const bannedUntil = duration_days
     ? new Date(Date.now() + duration_days * 86400000)
     : null;
